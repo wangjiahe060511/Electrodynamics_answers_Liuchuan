@@ -1,0 +1,643 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{ctex}
+\usepackage{tikz}
+\usetikzlibrary{calc,angles,quotes}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\newcommand{\p}{\partial}
+\newcommand{\e}{\epsilon}
+\newcommand{\sd}{\nabla\cdot}%散度
+\newcommand{\xd}{\nabla \times}%旋度
+\newcommand{\dv}[2]{\frac{\mathrm d #1}{\mathrm d #2}}
+\newcommand{\dvv}[2]{\frac{\mathrm d^2 #1}{\mathrm d #2^2}}
+\newcommand{\pdv}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdvv}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\ti}{\times}
+\newcommand{\cd}{\cdot}
+\newcommand{\de}{\delta}
+\title{电动力学第五章习题解答}
+\author{wangjiahe060511}
+\date{Nov 2026}
+
+
+\begin{document}
+
+\maketitle
+
+\section{亥姆霍兹方程和波动方程的格林函数}
+
+\subsection{(1)}
+
+令 $\mathbf R = \mathbf x - \mathbf x'$，$R = |\mathbf R|$，$\hat{\mathbf R} = \mathbf R / R$。需验证
+\begin{align}
+    G_{\mathbf k}^{(\pm)}(\mathbf R) = \frac{e^{\pm ikR}}{R}
+\end{align}
+满足非齐次亥姆霍兹方程（5.4）：
+\begin{align}
+    (\nabla^2 + k^2) G_{\mathbf k}(\mathbf x, \mathbf x') = -4\pi \de^3(\mathbf x - \mathbf x').
+\end{align}
+
+固定 $\mathbf x'$，有 $\nabla_{\mathbf x} = \nabla_{\mathbf R}$。利用拉普拉斯算符的乘积法则
+\begin{align}
+    \nabla^2(fg) = (\nabla^2 f)g + 2(\nabla f)\cd(\nabla g) + f(\nabla^2 g),
+\end{align}
+取 $f(R) = 1/R$，$g(R) = e^{\pm ikR}$。对 $f(R)$ 有
+\begin{align}
+    \nabla\left(\frac{1}{R}\right) = -\frac{\hat{\mathbf R}}{R^2},
+    \qquad
+    \nabla^2\left(\frac{1}{R}\right) = -4\pi \de^3(\mathbf R).
+\end{align}
+对 $g(R)$，利用球坐标径向拉普拉斯算符 $\nabla^2 = \frac{1}{R^2}\dv{}{R}\left(R^2 \dv{}{R}\right)$，可得
+\begin{align}
+    \nabla\left(e^{\pm ikR}\right) &= \pm ik e^{\pm ikR}\hat{\mathbf R}, \\
+    \nabla^2\left(e^{\pm ikR}\right)
+    &= \frac{1}{R^2}\dv{}{R}\left(\pm ikR^2 e^{\pm ikR}\right)
+    = \left(\frac{\pm 2ik}{R} - k^2\right) e^{\pm ikR}.
+\end{align}
+
+代入乘积法则并整理，得
+\begin{align}
+    \nabla^2\left(\frac{e^{\pm ikR}}{R}\right)
+    &= -4\pi e^{\pm ikR}\de^3(\mathbf R)
+    \mp \frac{2ik}{R^2} e^{\pm ikR}
+    \pm \frac{2ik}{R^2} e^{\pm ikR}
+    - k^2 \frac{e^{\pm ikR}}{R} \nonumber\\
+    &= -4\pi \de^3(\mathbf R) - k^2 \frac{e^{\pm ikR}}{R},
+\end{align}
+其中中间两项相互抵消，第一项利用了 $\de$ 函数的筛选性质 $e^{\pm ikR}\de^3(\mathbf R) = \de^3(\mathbf R)$。移项即得
+\begin{align}
+    \boxed{
+    (\nabla^2 + k^2) G_{\mathbf k}^{(\pm)}(\mathbf x - \mathbf x')
+    = -4\pi \de^3(\mathbf x - \mathbf x')
+    }.
+\end{align}
+即验证式（5.5）。
+
+\subsection{(2)}
+
+波动方程（5.1）的含时格林函数满足方程（5.6）：
+\begin{align}
+    \left(\nabla_{\mathbf x}^2 - \frac{1}{c^2}\pdvv{}{t}\right) G^{(\pm)}(\mathbf x, t; \mathbf x', t')
+    = -4\pi \de^3(\mathbf x - \mathbf x')\de(t - t').
+\end{align}
+令 $\mathbf R = \mathbf x - \mathbf x'$，$\tau = t - t'$，考察式（5.7）：
+\begin{align}
+    G^{(\pm)}(R, \tau) = \frac{1}{2\pi}\int_{-\infty}^{+\infty}\mathrm d\omega\, \frac{e^{\pm ikR}}{R} e^{-i\omega\tau},
+    \qquad
+    k^2 = \frac{\omega^2}{c^2}.
+\end{align}
+
+固定 $(\mathbf x', t')$，有 $\nabla_{\mathbf x} = \nabla_{\mathbf R}$，$\pdv{}{t} = \pdv{}{\tau}$。将达朗贝尔算符作用在 $G^{(\pm)}(R,\tau)$ 上并移入积分号内，利用 $\pdvv{}{\tau} e^{-i\omega\tau} = -\omega^2 e^{-i\omega\tau}$ 与 $k^2 = \omega^2/c^2$，得到
+\begin{align}
+    \left(\nabla_{\mathbf x}^2 - \frac{1}{c^2}\pdvv{}{t}\right) G^{(\pm)}(R, \tau)
+    &= \frac{1}{2\pi}\int_{-\infty}^{+\infty}\mathrm d\omega \left[\nabla_{\mathbf R}^2\left(\frac{e^{\pm ikR}}{R}\right) + k^2 \frac{e^{\pm ikR}}{R}\right] e^{-i\omega\tau} \nonumber\\
+    &= \frac{1}{2\pi}\int_{-\infty}^{+\infty}\mathrm d\omega \left[(\nabla_{\mathbf R}^2 + k^2) G_{\mathbf k}^{(\pm)}(\mathbf R)\right] e^{-i\omega\tau}.
+\end{align}
+代入第（1）问的结果及一维 $\de$ 函数的傅里叶积分表示 $\frac{1}{2\pi}\int_{-\infty}^{+\infty}\mathrm d\omega\, e^{-i\omega\tau} = \de(\tau)$，可得
+\begin{align}
+    \boxed{
+    \left(\nabla_{\mathbf x}^2 - \frac{1}{c^2}\pdvv{}{t}\right) G^{(\pm)}(R, \tau)
+    = -4\pi \de^3(\mathbf x - \mathbf x')\de(t - t')
+    }.
+\end{align}
+即验证式（5.7）。
+
+进一步地，在无色散真空中取 $k = \omega / c$，直接对 $\omega$ 积分即得推迟与超前格林函数的显式表达式（5.8）：
+\begin{align}
+    \boxed{
+    G^{(\pm)}(R, \tau)
+    = \frac{1}{R}\cdot\frac{1}{2\pi}\int_{-\infty}^{+\infty}\mathrm d\omega\, e^{-i\omega(\tau \mp R/c)}
+    = \frac{\de(\tau \mp R/c)}{R}
+    }.
+\end{align}
+
+\section{推迟的场的叶菲缅科（Jefimenko）公式}
+
+\subsection{(1)}
+
+在真空中麦克斯韦方程组的基础上，对法拉第电磁感应定律与安培--麦克斯韦定律分别取旋度，即可消元得到 $\mathbf E$ 与 $\mathbf B$ 各自满足的非齐次波动方程。
+
+\textbf{电场部分：}对 $\xd\mathbf E = -\pdv{\mathbf B}{t}$ 两边取旋度，利用 $\xd(\xd\mathbf E) = \nabla(\sd\mathbf E) - \nabla^2\mathbf E$，并代入 $\sd\mathbf E = \rho/\e_0$ 与 $\xd\mathbf B = \mu_0\mathbf J + \frac{1}{c^2}\pdv{\mathbf E}{t}$（其中 $\mu_0 = \frac{1}{\e_0 c^2}$），得
+\begin{align}
+    \frac{1}{\e_0}\nabla\rho - \nabla^2\mathbf E
+    = -\pdv{}{t}(\xd\mathbf B)
+    = -\frac{1}{\e_0 c^2}\pdv{\mathbf J}{t} - \frac{1}{c^2}\pdvv{\mathbf E}{t}.
+\end{align}
+移项整理即得电场满足的非齐次波动方程：
+\begin{align}
+    \boxed{
+    \left(\nabla^2 - \frac{1}{c^2}\pdvv{}{t}\right)\mathbf E(\mathbf x,t)
+    = -\frac{1}{\e_0}\left[-\nabla\rho - \frac{1}{c^2}\pdv{\mathbf J}{t}\right]
+    }.
+\end{align}
+
+\textbf{磁场部分：}对 $\xd\mathbf B = \mu_0\mathbf J + \frac{1}{c^2}\pdv{\mathbf E}{t}$ 两边取旋度：
+\begin{align}
+    \xd(\xd \mathbf B)
+    = \mu_0\xd\mathbf J + \frac{1}{c^2}\pdv{}{t}(\xd\mathbf E).
+\end{align}
+利用 $\xd(\xd\mathbf B)=\nabla(\sd\mathbf B)-\nabla^2\mathbf B$，并代入 $\sd\mathbf B=0$ 与 $\xd\mathbf E=-\pdv{\mathbf B}{t}$，得
+\begin{align}
+    -\nabla^2\mathbf B
+    = \mu_0\xd\mathbf J - \frac{1}{c^2}\pdvv{\mathbf B}{t},
+\end{align}
+整理即得磁场满足的非齐次波动方程：
+\begin{align}
+    \boxed{
+    \left(\nabla^2-\frac{1}{c^2}\pdvv{}{t}\right)\mathbf B(\mathbf x,t)
+    = -\mu_0\xd\mathbf J
+    }.
+\end{align}
+以上两式即证式（5.100）。
+
+\subsection{(2)}
+
+对一般的非齐次波动方程 $\left(\nabla^2 - \frac{1}{c^2}\pdvv{}{t}\right)\psi(\mathbf x,t) = -4\pi s(\mathbf x,t)$，利用习题 1（2）给出的推迟格林函数（5.8）式 $G^{(+)}(\mathbf x,t;\mathbf x',t') = \frac{\de(t-t'-R/c)}{R}$（其中 $R = |\mathbf x - \mathbf x'|$），在无入射自由场条件下，推迟解写为
+\begin{align}
+    \psi(\mathbf x,t)
+    &= \int \mathrm d^3x'\int_{-\infty}^{+\infty}\mathrm dt'\,
+       \frac{\de(t-t'-R/c)}{R}\,s(\mathbf x',t') \nonumber\\
+    &= \int \mathrm d^3x'\,\frac{1}{R}\,[s(\mathbf x',t')]_{\mathrm{ret}},
+\end{align}
+其中下标 $\mathrm{ret}$ 表示在推迟时刻 $t' = t - R/c$ 取值。
+
+将式（5.100）中 $\mathbf E$ 与 $\mathbf B$ 的各个直角分量分别对照上述形式，对应的源项分别为
+\begin{align}
+    \mathbf s_{\mathbf E} = \frac{1}{4\pi\e_0}\left(-\nabla\rho - \frac{1}{c^2}\pdv{\mathbf J}{t}\right),
+    \qquad
+    \mathbf s_{\mathbf B} = \frac{\mu_0}{4\pi}\nabla\ti\mathbf J.
+\end{align}
+代入推迟解公式即得式（5.101）：
+\begin{align}
+    \boxed{
+    \begin{aligned}
+    \mathbf E(\mathbf x,t)
+    &= \frac{1}{4\pi\e_0}\int \mathrm d^3x'\,\frac{1}{R}
+       \left[-\nabla'\rho - \frac{1}{c^2}\pdv{\mathbf J}{t'}\right]_{\mathrm{ret}}, \\
+    \mathbf B(\mathbf x,t)
+    &= \frac{\mu_0}{4\pi}\int \mathrm d^3x'\,\frac{1}{R}
+       [\nabla'\ti\mathbf J]_{\mathrm{ret}}
+    \end{aligned}
+    }.
+\end{align}
+
+\subsection{(3)}
+
+为了避免在全微分与偏微分记号之间反复切换，可以将“取推迟”定义为一个时间平移算符，从而将所有推迟求导统一纳入标准的算符对易与指标运算框架。
+
+固定观测时空点 $(\mathbf x,t)$，令 $\mathbf R=\mathbf x-\mathbf x'$，$R=|\mathbf R|$，定义推迟算符（即时间平移算符）为
+\begin{align}
+    \mathcal{R}\equiv e^{-\frac{R}{c}\p_t}.
+\end{align}
+它作用在任意时空函数 $f(\mathbf x',t)$ 上即给出推迟值：
+\begin{align}
+    \mathcal{R}f(\mathbf x',t)=f\left(\mathbf x',t-\frac{R}{c}\right)=[f]_{\mathrm{ret}},
+\end{align}
+且显然与时间求导对易：$\mathcal{R}\p_t=\p_t\mathcal{R}$（即 $[\p_{t'} f]_{\mathrm{ret}} = \p_t[f]_{\mathrm{ret}}$）。
+
+由于 $\mathcal{R}$ 显含 $R$，它与源点空间偏导 $\p'_i\equiv\pdv{}{x'_i}$ 并不对易。先计算 $R$ 的偏导：
+\begin{align}
+    \p'_i R=\p'_i\sqrt{(x_k-x'_k)(x_k-x'_k)}=-\frac{x_i-x'_i}{R}=-\hat{R}_i.
+\end{align}
+对任意函数 $f$，由乘积求导法则可得
+\begin{align}
+    \p'_i(\mathcal{R}f)
+    =\left(-\frac{\p'_i R}{c}\p_t\right)\mathcal{R}f+\mathcal{R}(\p'_i f)
+    =\frac{\hat{R}_i}{c}\p_t(\mathcal{R}f)+\mathcal{R}(\p'_i f).
+\end{align}
+由此立即得到推迟算符与空间偏导的基本对易关系：
+\begin{align}
+    \boxed{
+    [\mathcal{R},\p'_i]
+    =-\frac{\hat{R}_i}{c}\p_t\mathcal{R}
+    }.
+\end{align}
+
+有了这个算符恒等式，两个待证公式一步即可写出：
+\begin{itemize}
+    \item 将其直接作用在电荷密度 $\rho$ 上，得
+    \begin{align}
+        \mathcal{R}(\p'_i\rho)
+        =\p'_i(\mathcal{R}\rho)-\frac{\hat{R}_i}{c}\p_t(\mathcal{R}\rho),
+    \end{align}
+    写回矢量形式即为式（5.104）：
+    \begin{align}
+        \boxed{
+        [\nabla'\rho]_{\mathrm{ret}}
+        =\nabla'[\rho]_{\mathrm{ret}}
+        -\frac{\hat{\mathbf R}}{c}\left[\pdv{\rho}{t'}\right]_{\mathrm{ret}}
+        }.
+    \end{align}
+
+    \item 将其作用在电流密度分量 $J_k$ 上，两边同乘 $\e_{ijk}$ 并求和：
+    \begin{align}
+        \mathcal{R}(\e_{ijk}\p'_j J_k)
+        &=\e_{ijk}\p'_j(\mathcal{R}J_k)-\e_{ijk}\frac{\hat{R}_j}{c}\p_t(\mathcal{R}J_k)
+        \nonumber\\
+        &=\e_{ijk}\p'_j(\mathcal{R}J_k)+\e_{ijk}\p_t(\mathcal{R}J_j)\frac{\hat{R}_k}{c},
+    \end{align}
+    写回矢量形式即为式（5.105）：
+    \begin{align}
+        \boxed{
+        [\nabla'\ti\mathbf J]_{\mathrm{ret}}
+        =\nabla'\ti[\mathbf J]_{\mathrm{ret}}
+        +\left[\pdv{\mathbf J}{t'}\right]_{\mathrm{ret}}\ti\frac{\hat{\mathbf R}}{c}
+        }.
+    \end{align}
+\end{itemize}
+
+\subsection{(4)}
+
+将式（5.104）和（5.105）分别代入（5.101），再利用源分布有界（无穷远边界项为零）以及
+\begin{align}
+    \nabla'\left(\frac{1}{R}\right)=\frac{\hat{\mathbf R}}{R^2}
+\end{align}
+进行分部积分即可。
+
+\textbf{电场部分：}将式（5.104）代入电场表达式，对含空间梯度的一项拆分为全微分与余项：
+\begin{align}
+    -\frac{1}{R}\nabla'[\rho]_{\mathrm{ret}}
+    =
+    -\nabla'\left(\frac{[\rho]_{\mathrm{ret}}}{R}\right)
+    +[\rho]_{\mathrm{ret}}\nabla'\left(\frac{1}{R}\right).
+\end{align}
+对全空间积分时，第一项由高斯定理化为无穷远面积分，因电荷分布有界而为零；第二项直接给出 $\frac{\hat{\mathbf R}}{R^2}[\rho]_{\mathrm{ret}}$。整理即得电场的叶菲缅科公式：
+\begin{align}
+    \boxed{
+    \mathbf E(\mathbf x,t)
+    =
+    \frac{1}{4\pi\e_0}\int \mathrm d^3x'
+    \left(
+    \frac{\hat{\mathbf R}}{R^2}[\rho]_{\mathrm{ret}}
+    +\frac{\hat{\mathbf R}}{cR}\left[\pdv{\rho}{t'}\right]_{\mathrm{ret}}
+    -\frac{1}{c^2R}\left[\pdv{\mathbf J}{t'}\right]_{\mathrm{ret}}
+    \right)
+    }.
+\end{align}
+
+\textbf{磁场部分：}将式（5.105）代入磁场表达式，对含空间旋度的一项利用矢量恒等式拆开：
+\begin{align}
+    \frac{1}{R}\nabla'\ti[\mathbf J]_{\mathrm{ret}}
+    =
+    \nabla'\ti\left(\frac{[\mathbf J]_{\mathrm{ret}}}{R}\right)
+    -\nabla'\left(\frac{1}{R}\right)\ti[\mathbf J]_{\mathrm{ret}}.
+\end{align}
+同样，第一项对全空间积分化为无穷远边界上的面积分 $\oint \mathrm d\mathbf S'\ti\frac{[\mathbf J]_{\mathrm{ret}}}{R}=0$；第二项利用 $\nabla'(1/R)=\hat{\mathbf R}/R^2$ 并交换叉乘顺序，化为 $[\mathbf J]_{\mathrm{ret}}\ti\frac{\hat{\mathbf R}}{R^2}$。整理即得磁场的叶菲缅科公式：
+\begin{align}
+    \boxed{
+    \mathbf B(\mathbf x,t)
+    =
+    \frac{\mu_0}{4\pi}\int \mathrm d^3x'
+    \left(
+    [\mathbf J]_{\mathrm{ret}}\ti\frac{\hat{\mathbf R}}{R^2}
+    +\left[\pdv{\mathbf J}{t'}\right]_{\mathrm{ret}}\ti\frac{\hat{\mathbf R}}{cR}
+    \right)
+    }.
+\end{align}
+（注：教材式（5.106）中 $\mathbf E,\mathbf B$ 第一项分母均漏印了平方，且积分微元误印为 $\mathrm d^3\mathbf x$。）
+
+\section{运动点电荷产生的场的赫维赛德--费曼公式}
+
+
+\subsection{(2)}
+
+5.107带入5.106，显然的R与$\p_t$对易，即
+\begin{align}
+    \left[\pdv{f(\mathbf x',t')}{t'}\right]_{\mathrm{ret}}
+    = \pdv{}{t}\,[f(\mathbf x',t')]_{\mathrm{ret}}.
+\end{align}
+
+\textbf{电场部分：}
+\begin{align}
+    \int \mathrm d^3x'\,\frac{\hat{\mathbf R}}{R^2}[\rho]_{\mathrm{ret}}
+    &= e\int \mathrm d^3x'\,\frac{\hat{\mathbf R}}{R^2}\,\de^3\big[\mathbf x' - \mathbf r_0(t_{\mathrm{ret}})\big]
+    = e\left[\frac{\hat{\mathbf R}}{\kappa R^2}\right]_{\mathrm{ret}}, \\
+    \int \mathrm d^3x'\,\frac{\hat{\mathbf R}}{cR}\left[\pdv{\rho}{t'}\right]_{\mathrm{ret}}
+    &= \frac{\p}{c\p t}\int \mathrm d^3x'\,\frac{\hat{\mathbf R}}{R}[\rho]_{\mathrm{ret}}
+    = e\frac{\p}{c\p t}\left[\frac{\hat{\mathbf R}}{\kappa R}\right]_{\mathrm{ret}}, \\
+    -\int \mathrm d^3x'\,\frac{1}{c^2 R}\left[\pdv{\mathbf J}{t'}\right]_{\mathrm{ret}}
+    &= -\frac{\p}{c^2\p t}\int \mathrm d^3x'\,\frac{1}{R}[\mathbf J]_{\mathrm{ret}}
+    = -e\frac{\p}{c^2\p t}\left[\frac{\mathbf v}{\kappa R}\right]_{\mathrm{ret}}.
+\end{align}
+合并三项即得电场的赫维赛德--费曼公式：
+\begin{align}
+    \boxed{
+    \mathbf E(\mathbf x,t)
+    = \frac{e}{4\pi\e_0}\left(
+      \left[\frac{\hat{\mathbf R}}{\kappa R^2}\right]_{\mathrm{ret}}
+      + \frac{\p}{c\p t}\left[\frac{\hat{\mathbf R}}{\kappa R}\right]_{\mathrm{ret}}
+      - \frac{\p}{c^2\p t}\left[\frac{\mathbf v}{\kappa R}\right]_{\mathrm{ret}}
+      \right)
+    }.
+\end{align}
+
+\textbf{磁场部分：}同理，逐项代入 $\mathbf J$ 并利用第（1）问的结果，得
+\begin{align}
+    \int \mathrm d^3x'\,[\mathbf J]_{\mathrm{ret}}\ti\frac{\hat{\mathbf R}}{R^2}
+    &= e\int \mathrm d^3x'\,\frac{\mathbf v(t_{\mathrm{ret}})\ti\hat{\mathbf R}}{R^2}\,
+       \de^3\big[\mathbf x' - \mathbf r_0(t_{\mathrm{ret}})\big] \nonumber\\
+    &= e\left[\frac{\mathbf v\ti\hat{\mathbf R}}{\kappa R^2}\right]_{\mathrm{ret}}, \\
+    \int \mathrm d^3x'\,\left[\pdv{\mathbf J}{t'}\right]_{\mathrm{ret}}\ti\frac{\hat{\mathbf R}}{cR}
+    &= \frac{\p}{c\p t}\int \mathrm d^3x'\,[\mathbf J]_{\mathrm{ret}}\ti\frac{\hat{\mathbf R}}{R}
+    = e\frac{\p}{c\p t}\left[\frac{\mathbf v\ti\hat{\mathbf R}}{\kappa R}\right]_{\mathrm{ret}}.
+\end{align}
+合并两项即得磁场的赫维赛德--费曼公式：
+\begin{align}
+    \boxed{
+    \mathbf B(\mathbf x,t)
+    = \frac{e\mu_0}{4\pi}\left(
+      \left[\frac{\mathbf v\ti\hat{\mathbf R}}{\kappa R^2}\right]_{\mathrm{ret}}
+      + \frac{\p}{c\p t}\left[\frac{\mathbf v\ti\hat{\mathbf R}}{\kappa R}\right]_{\mathrm{ret}}
+      \right)
+    }.
+\end{align}
+以上两式即证式（5.110）。（注：教材式（5.110）中 $\mathbf E$ 第二项分母的标量 $R$ 误印为黑体 $\mathbf R$。）
+
+\section{长波近似下的电偶极辐射电磁场}
+
+长波近似下谐振电偶极子（时间因子取 $e^{-i\omega t}$，波数 $k = \omega/c$）的磁矢势由式（5.19）给出：
+\begin{align}
+    \mathbf A(\mathbf x) = -\frac{i\mu_0\omega}{4\pi}\mathbf p\,\frac{e^{ikr}}{r},
+\end{align}
+其中复电偶极矩 $\mathbf p$ 与空间坐标 $\mathbf x$ 无关，$r = |\mathbf x|$，$\mathbf n = \mathbf x/r$。
+
+\textbf{第一步：求磁场 $\mathbf H$。}由式（1.9）$\mathbf B = \xd\mathbf A$，真空中磁场强度为
+\begin{align}
+    \mathbf H = \frac{1}{\mu_0}\xd\mathbf A
+    = -\frac{i\omega}{4\pi}\xd\left(\frac{e^{ikr}}{r}\mathbf p\right).
+\end{align}
+应用矢量分析公式（5.20）的第一式 $\xd(\psi\mathbf p) = \nabla\psi\ti\mathbf p + \psi\xd\mathbf p$，因 $\mathbf p$ 为常矢量故 $\xd\mathbf p = \mathbf 0$，而
+\begin{align}
+    \nabla\left(\frac{e^{ikr}}{r}\right)
+    = \mathbf n\dv{}{r}\left(\frac{e^{ikr}}{r}\right)
+    = \mathbf n\left(\frac{ik}{r} - \frac{1}{r^2}\right)e^{ikr}
+    = ik\,\mathbf n\frac{e^{ikr}}{r}\left(1 - \frac{1}{ikr}\right).
+\end{align}
+代入上式并利用 $(-i)(ik) = k$ 及 $\omega = ck$，立即得到磁场表达式：
+\begin{align}
+    \boxed{
+    \mathbf H = \frac{ck^2}{4\pi}(\mathbf n\ti\mathbf p)\frac{e^{ikr}}{r}\left(1 - \frac{1}{ikr}\right)
+    }.
+\end{align}
+
+\textbf{第二步：求电场 $\mathbf E$。}在源外自由空间（$r > 0$）中，由谐变电磁场的安培--麦克斯韦定律 $\xd\mathbf H = \pdv{\mathbf D}{t} = -i\omega\e_0\mathbf E$，有
+\begin{align}
+    \mathbf E = \frac{i}{\omega\e_0}\xd\mathbf H.
+\end{align}
+定义径向函数
+\begin{align}
+    f(r) \equiv \frac{e^{ikr}}{r}\left(1 - \frac{1}{ikr}\right)
+    = \left(\frac{1}{r} + \frac{i}{kr^2}\right)e^{ikr},
+\end{align}
+则 $\mathbf H = \frac{ck^2}{4\pi}[\mathbf n f(r)]\ti\mathbf p$，结合 $\omega = ck$ 可得
+\begin{align}
+    \mathbf E = \frac{ik}{4\pi\e_0}\xd\Big([\mathbf n f(r)]\ti\mathbf p\Big).
+\end{align}
+
+对旋度部分依次应用式（5.20）的第二、三、四式。由于 $\mathbf p$ 为常矢量，有 $\sd\mathbf p = 0$ 及 $([\mathbf n f(r)]\cd\nabla)\mathbf p = \mathbf 0$，因此
+\begin{align}
+    \xd\Big([\mathbf n f(r)]\ti\mathbf p\Big)
+    &= -\mathbf p\,\big(\sd[\mathbf n f(r)]\big) + (\mathbf p\cd\nabla)[\mathbf n f(r)] \nonumber\\
+    &= -\mathbf p\left(\frac{2f}{r} + f'\right)
+       + \frac{f}{r}\big[\mathbf p - \mathbf n(\mathbf n\cd\mathbf p)\big]
+       + f'\mathbf n(\mathbf n\cd\mathbf p) \nonumber\\
+    &= \left(f' - \frac{f}{r}\right)\mathbf n(\mathbf n\cd\mathbf p)
+       - \left(f' + \frac{f}{r}\right)\mathbf p.
+\end{align}
+计算 $f'(r)$：
+\begin{align}
+    f'(r)
+    = \left(-\frac{1}{r^2} - \frac{2i}{kr^3}\right)e^{ikr}
+      + ik\left(\frac{1}{r} + \frac{i}{kr^2}\right)e^{ikr}
+    = \left(\frac{ik}{r} - \frac{2}{r^2} - \frac{2i}{kr^3}\right)e^{ikr}.
+\end{align}
+由此求得上述两个组合系数：
+\begin{align}
+    f'(r) - \frac{f(r)}{r}
+    &= \left(\frac{ik}{r} - \frac{3}{r^2} - \frac{3i}{kr^3}\right)e^{ikr}, \\
+    -\left(f'(r) + \frac{f(r)}{r}\right)
+    &= \left(-\frac{ik}{r} + \frac{1}{r^2} + \frac{i}{kr^3}\right)e^{ikr}.
+\end{align}
+按 $1/r$ 项与近场项（$1/r^2, 1/r^3$）分组整理，并利用矢量三重积恒等式 $(\mathbf n\ti\mathbf p)\ti\mathbf n = \mathbf p - \mathbf n(\mathbf n\cd\mathbf p)$，可得
+\begin{align}
+    \xd\Big([\mathbf n f(r)]\ti\mathbf p\Big)
+    &= \frac{ik}{r}e^{ikr}\big[\mathbf n(\mathbf n\cd\mathbf p) - \mathbf p\big] \nonumber\\
+    &\quad - \left(\frac{1}{r^2} + \frac{i}{kr^3}\right)e^{ikr}\big[3\mathbf n(\mathbf n\cd\mathbf p) - \mathbf p\big] \nonumber\\
+    &= -ik\,(\mathbf n\ti\mathbf p)\ti\mathbf n\,\frac{e^{ikr}}{r} \nonumber\\
+    &\quad - \frac{i}{k}\left(\frac{1}{r^3} - \frac{ik}{r^2}\right)e^{ikr}\big[3\mathbf n(\mathbf n\cd\mathbf p) - \mathbf p\big].
+\end{align}
+将其代入 $\mathbf E = \frac{ik}{4\pi\e_0}\xd\big([\mathbf n f(r)]\ti\mathbf p\big)$，利用 $(ik)(-ik) = k^2$ 与 $(ik)(-i/k) = 1$，即得电场表达式：
+\begin{align}
+    \boxed{
+    \mathbf E = \frac{1}{4\pi\e_0}\left\{
+        k^2(\mathbf n\ti\mathbf p)\ti\mathbf n\frac{e^{ikr}}{r}
+        + \big[3\mathbf n(\mathbf n\cd\mathbf p) - \mathbf p\big]
+          \left(\frac{1}{r^3} - \frac{ik}{r^2}\right)e^{ikr}
+    \right\}
+    }.
+\end{align}
+以上两式即验证式（5.21）。
+
+\section{第 $(l,m)$ 阶多极场展开的功率}
+
+\subsection{(1)}
+
+由式（5.43），轨道角动量算符（以 $\hbar = 1$ 计）定义为
+\begin{align}
+    \hat{\mathbf L} = (-i)(\mathbf x\ti\nabla).
+\end{align}
+在球坐标 $(r,\theta,\phi)$ 中，$\mathbf x = r\hat{\mathbf e}_r$，$\nabla = \hat{\mathbf e}_r\pdv{}{r} + \frac{\hat{\mathbf e}_\theta}{r}\pdv{}{\theta} + \frac{\hat{\mathbf e}_\phi}{r\sin\theta}\pdv{}{\phi}$，利用 $\hat{\mathbf e}_r\ti\hat{\mathbf e}_\theta = \hat{\mathbf e}_\phi$ 与 $\hat{\mathbf e}_r\ti\hat{\mathbf e}_\phi = -\hat{\mathbf e}_\theta$，得
+\begin{align}
+    \hat{\mathbf L}
+    = -i\left(\hat{\mathbf e}_\phi\pdv{}{\theta} - \frac{\hat{\mathbf e}_\theta}{\sin\theta}\pdv{}{\phi}\right).
+\end{align}
+代入球坐标基矢在直角坐标下的展开
+\begin{align}
+    \hat{\mathbf e}_\theta &= (\cos\theta\cos\phi,\;\cos\theta\sin\phi,\;-\sin\theta), \\
+    \hat{\mathbf e}_\phi   &= (-\sin\phi,\;\cos\phi,\;0),
+\end{align}
+写出 $\hat{\mathbf L}$ 的三个直角分量：
+\begin{align}
+    \hat L_x &= i\left(\sin\phi\pdv{}{\theta} + \cot\theta\cos\phi\pdv{}{\phi}\right), \\
+    \hat L_y &= i\left(-\cos\phi\pdv{}{\theta} + \cot\theta\sin\phi\pdv{}{\phi}\right), \\
+    \hat L_z &= -i\pdv{}{\phi}.
+\end{align}
+
+按定义构造升降算符 $\hat L_\pm \equiv \hat L_x \pm i\hat L_y$，化简即得其球坐标表达式：
+\begin{align}
+    \hat L_+
+    &= (\cos\phi + i\sin\phi)\pdv{}{\theta} + i(\cos\phi + i\sin\phi)\cot\theta\pdv{}{\phi} \nonumber\\
+    &= e^{i\phi}\left(\pdv{}{\theta} + i\cot\theta\pdv{}{\phi}\right), \\
+    \hat L_-
+    &= (-\cos\phi + i\sin\phi)\pdv{}{\theta} + i(\cos\phi - i\sin\phi)\cot\theta\pdv{}{\phi} \nonumber\\
+    &= e^{-i\phi}\left(-\pdv{}{\theta} + i\cot\theta\pdv{}{\phi}\right),
+\end{align}
+即统一写为
+\begin{align}
+    \boxed{
+    \hat L_\pm = \hat L_x \pm i\hat L_y
+    = e^{\pm i\phi}\left(\pm\pdv{}{\theta} + i\cot\theta\pdv{}{\phi}\right)
+    }.
+\end{align}
+
+下面求 $\hat L_\pm$ 作用于球谐函数 $\mathrm Y_{lm}(\theta,\phi)$ 的结果。按照教材附录 C 式（C.11）与（C.13）的相位约定（含 Condon--Shortley 相因子 $(-1)^m$）：
+\begin{align}
+    \mathrm Y_{lm}(\theta,\phi)
+    = \sqrt{\frac{2l+1}{4\pi}\frac{(l-m)!}{(l+m)!}}\,\mathrm P_l^m(\cos\theta)\,e^{im\phi},
+\end{align}
+其中连带勒让德多项式由罗德里格斯公式统一表示为（对所有 $-l \le m \le l$ 成立）
+\begin{align}
+    \mathrm P_l^m(x) = \frac{(-1)^m}{2^l l!}(1-x^2)^{m/2}\frac{\mathrm d^{l+m}}{\mathrm dx^{l+m}}(x^2-1)^l,
+    \qquad x = \cos\theta.
+\end{align}
+显然 $\hat L_z \mathrm Y_{lm} = -i\pdv{}{\phi}\mathrm Y_{lm} = m\mathrm Y_{lm}$。以 $x = \cos\theta$ 换元，有 $\pdv{}{\theta} = -\sqrt{1-x^2}\dv{}{x}$，于是 $\hat L_+$ 作用于 $\mathrm P_l^m(\cos\theta)e^{im\phi}$ 时给出
+\begin{align}
+    \hat L_+\big[\mathrm P_l^m(x)e^{im\phi}\big]
+    &= e^{i(m+1)\phi}\left(-\sqrt{1-x^2}\dv{}{x} - \frac{mx}{\sqrt{1-x^2}}\right)\mathrm P_l^m(x) \nonumber\\
+    &= e^{i(m+1)\phi}\frac{(-1)^m}{2^l l!}\left[-(1-x^2)^{(m+1)/2}\frac{\mathrm d^{l+m+1}}{\mathrm dx^{l+m+1}}(x^2-1)^l\right] \nonumber\\
+    &= \mathrm P_l^{m+1}(x)\,e^{i(m+1)\phi},
+\end{align}
+其中第二步利用了 $-\sqrt{1-x^2}\dv{}{x}\big[(1-x^2)^{m/2}h(x)\big] - \frac{mx}{\sqrt{1-x^2}}(1-x^2)^{m/2}h(x) = -(1-x^2)^{(m+1)/2}h'(x)$。补上归一化系数即得
+\begin{align}
+    \hat L_+\mathrm Y_{lm}
+    &= \sqrt{\frac{2l+1}{4\pi}\frac{(l-m)!}{(l+m)!}}\,\mathrm P_l^{m+1}(\cos\theta)e^{i(m+1)\phi} \nonumber\\
+    &= \sqrt{(l-m)(l+m+1)}\,\mathrm Y_{l,m+1}.
+\end{align}
+
+对于降算符 $\hat L_-$，由对易关系（5.45）$[\hat L_i,\hat L_j] = i\e_{ijk}\hat L_k$ 可直接验证
+\begin{align}
+    \hat L_-\hat L_+ = \hat L_x^2 + \hat L_y^2 - i[\hat L_y,\hat L_x] = \hat{\mathbf L}^2 - \hat L_z^2 - \hat L_z.
+\end{align}
+将其作用在 $\mathrm Y_{l,m-1}$ 上，由式（5.47）知 $\hat{\mathbf L}^2\mathrm Y_{l,m-1} = l(l+1)\mathrm Y_{l,m-1}$，且 $\hat L_z\mathrm Y_{l,m-1} = (m-1)\mathrm Y_{l,m-1}$，得
+\begin{align}
+    \hat L_-(\hat L_+\mathrm Y_{l,m-1})
+    &= \big[l(l+1) - (m-1)m\big]\mathrm Y_{l,m-1} \nonumber\\
+    &= (l+m)(l-m+1)\mathrm Y_{l,m-1}.
+\end{align}
+另一方面，$\hat L_+\mathrm Y_{l,m-1} = \sqrt{(l-m+1)(l+m)}\,\mathrm Y_{lm}$。将上式两边同除以该系数（对 $m = -l$，由 $\hat L_-\mathrm Y_{l,-l}=0$ 同样成立），即得升降算符作用于球谐函数的完整结果：
+\begin{align}
+    \boxed{
+    \begin{aligned}
+    \hat L_+\mathrm Y_{lm} &= \sqrt{(l-m)(l+m+1)}\,\mathrm Y_{l,m+1}, \\
+    \hat L_-\mathrm Y_{lm} &= \sqrt{(l+m)(l-m+1)}\,\mathrm Y_{l,m-1}, \\
+    \hat L_z\mathrm Y_{lm} &= m\,\mathrm Y_{lm}
+    \end{aligned}
+    }.
+\end{align}
+
+\subsection{(2)}
+
+由矢量球谐函数 $\mathbf X_{lm}$ 的定义式（5.59）：
+\begin{align}
+    \mathbf X_{lm}(\mathbf n) = \frac{1}{\sqrt{l(l+1)}}\hat{\mathbf L}\mathrm Y_{lm}(\mathbf n),
+\end{align}
+其模方为
+\begin{align}
+    |\mathbf X_{lm}|^2
+    = \mathbf X_{lm}^*\cd\mathbf X_{lm}
+    = \frac{1}{l(l+1)}\left(|\hat L_x\mathrm Y_{lm}|^2 + |\hat L_y\mathrm Y_{lm}|^2 + |\hat L_z\mathrm Y_{lm}|^2\right).
+\end{align}
+将 $\hat L_x$ 与 $\hat L_y$ 用升降算符表示为
+\begin{align}
+    \hat L_x = \frac{\hat L_+ + \hat L_-}{2},
+    \qquad
+    \hat L_y = \frac{\hat L_+ - \hat L_-}{2i},
+\end{align}
+记 $u = \hat L_+\mathrm Y_{lm}$，$v = \hat L_-\mathrm Y_{lm}$，则交叉项相互抵消：
+\begin{align}
+    |\hat L_x\mathrm Y_{lm}|^2 + |\hat L_y\mathrm Y_{lm}|^2
+    &= \left|\frac{u+v}{2}\right|^2 + \left|\frac{u-v}{2i}\right|^2 \nonumber\\
+    &= \frac{1}{4}\big(|u+v|^2 + |u-v|^2\big) \nonumber\\
+    &= \frac{1}{2}\left(|\hat L_+\mathrm Y_{lm}|^2 + |\hat L_-\mathrm Y_{lm}|^2\right).
+\end{align}
+代入第（1）问所得的 $\hat L_\pm\mathrm Y_{lm}$ 与 $\hat L_z\mathrm Y_{lm}$，可得
+\begin{align}
+    |\mathbf X_{lm}|^2
+    = \frac{1}{l(l+1)}\bigg[
+        &\frac{(l-m)(l+m+1)}{2}|\mathrm Y_{l,m+1}|^2 \nonumber\\
+        &+ \frac{(l+m)(l-m+1)}{2}|\mathrm Y_{l,m-1}|^2
+        + m^2|\mathrm Y_{lm}|^2
+    \bigg].
+\end{align}
+将其代入单一 $(l,m)$ 阶多极场的辐射功率角分布公式（5.66）$\dv{P(l,m)}{\Omega_{\mathbf n}} = \frac{Z_0}{2k^2}|a(l,m)|^2|\mathbf X_{lm}|^2$，即推出式（5.67）：
+\begin{align}
+    \boxed{
+    \begin{aligned}
+    \dv{P(l,m)}{\Omega_{\mathbf n}}
+    = \frac{Z_0|a(l,m)|^2}{2k^2 l(l+1)}\bigg[
+        &\frac{(l-m)(l+m+1)}{2}|\mathrm Y_{l,m+1}|^2 \\
+        &+ \frac{(l+m)(l-m+1)}{2}|\mathrm Y_{l,m-1}|^2 \\
+        &+ m^2|\mathrm Y_{lm}|^2
+    \bigg]
+    \end{aligned}
+    }.
+\end{align}
+
+\section{多极场展开的总功率}
+
+由式（5.65），一般多极辐射场的功率角分布为
+\begin{align}
+    \dv{P}{\Omega_{\mathbf n}}
+    = \frac{Z_0}{2k^2}\left|
+        \sum_{l,m}(-i)^{l+1}\big[a_{\mathrm E}(l,m)\mathbf X_{lm}\ti\mathbf n + a_{\mathrm M}(l,m)\mathbf X_{lm}\big]
+      \right|^2.
+\end{align}
+先利用 $\mathbf X_{lm}$ 的性质化简积分中出现的各类点积。由式（5.44）$\mathbf x\cd\hat{\mathbf L} = 0$ 及式（5.59），可知 $\mathbf X_{lm}(\mathbf n)$ 处处与径向单位矢量 $\mathbf n = \mathbf x/r$ 垂直：
+\begin{align}
+    \mathbf n\cd\mathbf X_{lm}(\mathbf n) = 0,
+    \qquad
+    \mathbf n\cd\mathbf X_{l'm'}^*(\mathbf n) = 0.
+\end{align}
+应用拉格朗日矢量恒等式 $(\mathbf A\ti\mathbf B)\cd(\mathbf C\ti\mathbf D) = (\mathbf A\cd\mathbf C)(\mathbf B\cd\mathbf D) - (\mathbf A\cd\mathbf D)(\mathbf B\cd\mathbf C)$，并结合 $|\mathbf n|^2 = 1$ 与上式，得
+\begin{align}
+    (\mathbf X_{l'm'}^*\ti\mathbf n)\cd(\mathbf X_{lm}\ti\mathbf n)
+    &= (\mathbf X_{l'm'}^*\cd\mathbf X_{lm})(\mathbf n\cd\mathbf n)
+       - (\mathbf X_{l'm'}^*\cd\mathbf n)(\mathbf n\cd\mathbf X_{lm}) \nonumber\\
+    &= \mathbf X_{l'm'}^*\cd\mathbf X_{lm}.
+\end{align}
+再由正交归一关系（5.60）的第一式，立得
+\begin{align}
+    \int (\mathbf X_{l'm'}^*\ti\mathbf n)\cd(\mathbf X_{lm}\ti\mathbf n)\,\mathrm d\Omega_{\mathbf n}
+    = \int \mathbf X_{l'm'}^*\cd\mathbf X_{lm}\,\mathrm d\Omega_{\mathbf n}
+    = \de_{ll'}\de_{mm'}.
+\end{align}
+
+对于电、磁多极场之间的交叉项，在固定球面（$r$ 为常数）上将式（5.60）的第二式 $\int \mathbf X_{l'm'}^*\cd(\mathbf x\ti\mathbf X_{lm})\,\mathrm d\Omega_{\mathbf n} = 0$ 两边同除以 $r$，得
+\begin{align}
+    \int \mathbf X_{l'm'}^*(\mathbf n)\cd\big(\mathbf n\ti\mathbf X_{lm}(\mathbf n)\big)\,\mathrm d\Omega_{\mathbf n} = 0.
+\end{align}
+利用混合积的轮换对称性，两个交叉项的立体角积分均化为上式从而为零：
+\begin{align}
+    \int (\mathbf X_{l'm'}^*\ti\mathbf n)\cd\mathbf X_{lm}\,\mathrm d\Omega_{\mathbf n}
+    &= \int \mathbf X_{l'm'}^*\cd(\mathbf n\ti\mathbf X_{lm})\,\mathrm d\Omega_{\mathbf n} = 0, \\
+    \int \mathbf X_{l'm'}^*\cd(\mathbf X_{lm}\ti\mathbf n)\,\mathrm d\Omega_{\mathbf n}
+    &= -\int \mathbf X_{l'm'}^*\cd(\mathbf n\ti\mathbf X_{lm})\,\mathrm d\Omega_{\mathbf n} = 0.
+\end{align}
+
+将式（5.65）对全立体角积分并展开模方为双重求和：
+\begin{align}
+    P &= \int \dv{P}{\Omega_{\mathbf n}}\,\mathrm d\Omega_{\mathbf n} \nonumber\\
+      &= \frac{Z_0}{2k^2}\sum_{l',m'}\sum_{l,m} i^{l'+1}(-i)^{l+1}
+         \int \mathrm d\Omega_{\mathbf n}\,
+         \Big[a_{\mathrm E}^*(l',m')\mathbf X_{l'm'}^*\ti\mathbf n + a_{\mathrm M}^*(l',m')\mathbf X_{l'm'}^*\Big] \nonumber\\
+      &\qquad\qquad\qquad\qquad\qquad
+         \cd\Big[a_{\mathrm E}(l,m)\mathbf X_{lm}\ti\mathbf n + a_{\mathrm M}(l,m)\mathbf X_{lm}\Big] \nonumber\\
+      &= \frac{Z_0}{2k^2}\sum_{l',m'}\sum_{l,m} i^{l'+1}(-i)^{l+1}
+         \Big[a_{\mathrm E}^*(l',m')a_{\mathrm E}(l,m) \nonumber\\
+      &\qquad\qquad\qquad\qquad\qquad\qquad
+         + a_{\mathrm M}^*(l',m')a_{\mathrm M}(l,m)\Big]\de_{ll'}\de_{mm'}.
+\end{align}
+完成对 $(l',m')$ 的求和，并注意到当 $l'=l$ 时相因子 $i^{l+1}(-i)^{l+1} = 1$，最终导出电和磁多极场展开的总辐射功率（5.68）式：
+\begin{align}
+    \boxed{
+    P = \frac{Z_0}{2k^2}\sum_{l,m}\Big[|a_{\mathrm E}(l,m)|^2 + |a_{\mathrm M}(l,m)|^2\Big]
+    }.
+\end{align}
+可见不同阶 $(l,m)$ 之间以及电多极场与磁多极场之间的干涉项在全立体角积分下完全消失，总功率等于各阶电、磁多极辐射功率的直接叠加。
+\section{总结}
+整体上是吃了大粪的一章，笔者对第五题第六题深恶痛绝。
+
+associated by Gemini 4.0 Neon
+\end{document}
