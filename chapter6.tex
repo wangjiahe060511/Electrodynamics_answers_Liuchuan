@@ -1,0 +1,195 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{ctex}
+\usepackage{tikz}
+\usetikzlibrary{calc,angles,quotes}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\newcommand{\p}{\partial}
+\newcommand{\e}{\epsilon}
+\newcommand{\sd}{\nabla\cdot}%散度
+\newcommand{\xd}{\nabla \times}%旋度
+\newcommand{\dv}[2]{\frac{\mathrm d #1}{\mathrm d #2}}
+\newcommand{\dvv}[2]{\frac{\mathrm d^2 #1}{\mathrm d #2^2}}
+\newcommand{\pdv}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdvv}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\ti}{\times}
+\newcommand{\cd}{\cdot}
+\newcommand{\de}{\delta}
+\title{电动力学第6章习题解答}
+\author{wangjiahe060511}
+\date{\today}
+
+
+\begin{document}
+
+\maketitle
+\section{任意推促下的洛伦兹变换}
+验证(6.8)式。
+
+垂直分量不变，平行分量变成$\gamma(x-\beta ct)$就是
+\begin{align}
+    x'=\underbrace{x-\frac{\beta (x\cdot \beta)}{\beta^2}}_{\perp}+\underbrace{\gamma(\frac{\beta (x\cdot \beta)}{\beta^2}-\beta ct)}_{\parallel}
+\end{align}
+
+\section{四维梯度算符的变换规则}
+要证一个东西具有下标，只需要证该量与协变四矢量具有一样的
+变换规则，即
+$$\boxed{A_\mu=\Lambda_\mu {}^{\nu}A_\nu}$$
+来对偏导算符进行验证：$\p '_{\mu}=\pdv{}{x'^{\mu}}$
+\begin{align}
+\p '_{\mu}&=\pdv{}{x'^{\mu}}\\
+&=\pdv{}{x^{\nu}}\pdv{x^\nu}{x'^\mu}\\
+&=\p_\nu( \Lambda^\mu{}_\nu)^{-1}\\
+&=\Lambda_\mu {}^\nu\p_\nu 
+\end{align}
+与框中式子对比，即可证明完毕。
+\section{自旋（磁矩）的相对论推广}
+\subsection{}
+做这道题，我才知道ds代表固有时。惭愧，惭愧！
+
+首先计算$u_\mu$
+\begin{align}
+    ds&=\sqrt{c^2dt^2-dx^2}\\
+    &=cdt\sqrt{1-\beta^2}\\
+    &=\frac{cdt}{\gamma}
+\end{align}
+故而，$$\frac{dx_\mu}{ds}=\frac{\gamma dx_\mu}{cdt}=(\gamma,-\gamma \beta)$$
+由于内积在任意坐标系下不变，我们就可以取$\beta=0$,这样$\gamma=1$
+故有$u_\mu=(1,0)$点乘自然为0
+\subsection{}
+无非就是找一个矢量，让其和$\gamma,-\gamma \beta$点乘起来为0，
+还得让$S^\mu$满足洛伦兹变换
+
+第一个条件翻译过来就是 $S^0 = \boldsymbol{\beta}\cdot\boldsymbol{S}$
+第二个条件洛伦兹变换做个简单的对应，就可以得到
+$$S^\mu = \left(\gamma \boldsymbol{\beta}\cdot\boldsymbol{S}_0,\; \boldsymbol{S}_0 + \frac{\gamma - 1}{\beta^2}(\boldsymbol{\beta}\cdot\boldsymbol{S}_0)\boldsymbol{\beta}\right)$$
+其中数学上的傻逼代换全都省略。\\
+这里$S_0$是静止时的磁矩。
+\subsection{}
+(6.33)式好傻逼，没讲$\epsilon^{\alpha \beta \mu \nu}$
+是什么，其实就是Levi-Civita符号的四维版，1234交换奇数是-1，偶数是1
+计算一下，就得到
+\[
+\tilde{S}^{\alpha\beta} = \frac{1}{2}
+\begin{pmatrix}
+    0 & \gamma(\boldsymbol{\beta}\times\boldsymbol{S})_x & \gamma(\boldsymbol{\beta}\times\boldsymbol{S})_y & \gamma(\boldsymbol{\beta}\times\boldsymbol{S})_z \\
+    -\gamma(\boldsymbol{\beta}\times\boldsymbol{S})_x & 0 & -\gamma(S_z - \beta_z S^0) & \gamma(S_y - \beta_y S^0) \\
+    -\gamma(\boldsymbol{\beta}\times\boldsymbol{S})_y & \gamma(S_z - \beta_z S^0) & 0 & -\gamma(S_x - \beta_x S^0) \\
+    -\gamma(\boldsymbol{\beta}\times\boldsymbol{S})_z & -\gamma(S_y - \beta_y S^0) & \gamma(S_x - \beta_x S^0) & 0
+\end{pmatrix}
+\]
+题目中说其中三个对应于自旋，让我们看剩下三个对应什么。这样的话
+我们应该先看$\beta=0$的时候那些还是自旋，是$S_{23},S_{34},S_{24}$这几个
+
+剩下的就不是了，我们突然发现，这玩意好像就是电偶极矩类似物呀！
+$$\boldsymbol{p}=\frac{\boldsymbol{\beta} \times \boldsymbol{m}}{c}$$
+于是我们就得到了，这对应于运动时产生的电偶极矩。
+\subsection{}
+理论上，电磁对称，我们应该得到一个类似于磁矩的东西。设电偶极矩的四矢量为 $P^\mu = (P^0, \boldsymbol{P})$，在粒子静止系中 $P^\mu = (0, \boldsymbol{P}_0)$。同理有正交条件 $u_\mu P^\mu = 0$（即 $P^0 = \boldsymbol{\beta}\cdot\boldsymbol{P}$），做同样的洛伦兹变换，得到 $P^{\mu}$ 为
+$$P^\mu = \left(\gamma \boldsymbol{\beta}\cdot\boldsymbol{P}_0,\; \boldsymbol{P}_0 + \frac{\gamma - 1}{\beta^2}(\boldsymbol{\beta}\cdot\boldsymbol{P}_0)\boldsymbol{\beta}\right)$$
+
+为了使电偶极矩位于张量的时间-空间分量、磁矩位于空间-空间分量（与电磁场张量及前文的 $\tilde{S}^{\alpha\beta}$ 对应），这里直接构造二阶反对称张量 $P^{\alpha\beta} = u^\alpha P^\beta - u^\beta P^\alpha$，展开得到：
+\[
+P^{\alpha\beta} =
+\begin{pmatrix}
+    0 & \gamma(P_x - \beta_x P^0) & \gamma(P_y - \beta_y P^0) & \gamma(P_z - \beta_z P^0) \\
+    -\gamma(P_x - \beta_x P^0) & 0 & \gamma(\boldsymbol{\beta}\times\boldsymbol{P})_z & -\gamma(\boldsymbol{\beta}\times\boldsymbol{P})_y \\
+    -\gamma(P_y - \beta_y P^0) & -\gamma(\boldsymbol{\beta}\times\boldsymbol{P})_z & 0 & \gamma(\boldsymbol{\beta}\times\boldsymbol{P})_x \\
+    -\gamma(P_z - \beta_z P^0) & \gamma(\boldsymbol{\beta}\times\boldsymbol{P})_y & -\gamma(\boldsymbol{\beta}\times\boldsymbol{P})_x & 0
+\end{pmatrix}
+\]
+当 $\boldsymbol{\beta} = 0$ 时，时间-空间分量 $P^{0i}$ 退化为静止电偶极矩 $\boldsymbol{P}_0$，空间-空间分量 $P^{ij}$ 为零；当粒子运动时，空间-空间分量出现 $\gamma(\boldsymbol{\beta}\times\boldsymbol{P})$，对应于运动电偶极矩感生出的磁偶极矩（高斯单位制下 $\boldsymbol{m} = -\boldsymbol{\beta}\times\boldsymbol{p}$）。
+
+\section{单纯推促情形下洛伦兹变换的明确表达式}
+\subsection{}
+直接计算即可。
+\[
+K_1^2 = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}, \quad
+K_2^2 = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}, \quad
+K_3^2 = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}
+\]
+\[
+S_1^2 = \begin{pmatrix} 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & -1 & 0 \\ 0 & 0 & 0 & -1 \end{pmatrix}, \quad
+S_2^2 = \begin{pmatrix} 0 & 0 & 0 & 0 \\ 0 & -1 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & -1 \end{pmatrix}, \quad
+S_3^2 = \begin{pmatrix} 0 & 0 & 0 & 0 \\ 0 & -1 & 0 & 0 \\ 0 & 0 & -1 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}
+\]
+\subsection{}
+验证略。\\
+
+处理这种指数的标准做法是泰勒展开，由于前述$K_n=K_{n+2}$,展开后奇偶重组
+就变为
+\begin{align}
+    \Lambda=e^{-\omega K_1}=I-K_1 \sinh \omega +K_1^2 (\cosh\omega -1)
+\end{align}
+只看x,ct两维度,则$K_1^2=I$,写出这时候的变换矩阵,是
+\begin{align}
+    \begin{pmatrix} ct' \\ x' \end{pmatrix} =
+    \begin{pmatrix} \cosh\psi & \sinh\psi \\ \sinh\psi & \cosh\psi \end{pmatrix}
+    \begin{pmatrix} ct \\ x \end{pmatrix}
+\end{align}
+对比一下，就知道$$\psi=\omega$$
+\subsection{}
+纯空间转动与推促完全同理，以绕 $z$ 轴的转动生成元 $S_3$ 为例。由第一问的结果容易算出 $S_3^3 = -S_3$，即对 $n \ge 1$ 满足 $S_3^{n+2} = -S_3^n$。将指数 $\Lambda = e^{-\theta S_3}$ 泰勒展开后按奇偶次幂重组，负号交替出现，直接凑出三角函数：
+\begin{align}
+    \Lambda = e^{-\theta S_3} &= I - S_3\left(\theta - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} - \cdots\right) + S_3^2\left(\frac{\theta^2}{2!} - \frac{\theta^4}{4!} + \frac{\theta^6}{6!} - \cdots\right) \\
+    &= I - S_3\sin\theta + S_3^2(1 - \cos\theta)
+\end{align}
+只看 $x, y$ 两维子空间，此时 $S_3^2 = -I$，变换矩阵写出来就是
+\begin{align}
+    \begin{pmatrix} x' \\ y' \end{pmatrix} =
+    \begin{pmatrix} \cos\theta & \sin\theta \\ -\sin\theta & \cos\theta \end{pmatrix}
+    \begin{pmatrix} x \\ y \end{pmatrix}
+\end{align}
+这正是坐标系绕 $z$ 轴逆时针旋转 $\theta$ 角的空间转动变换，指数上的参数 $\theta$ 即为转动角。（对于任意单位转轴 $\hat{\boldsymbol{n}}$，令 $S = \hat{\boldsymbol{n}}\cdot\boldsymbol{S}$，同样满足 $S^3 = -S$，展开式形式完全相同。）
+\subsection{后记}
+学习的时候非常讶异，明明是矩阵形式的洛伦兹变换，怎么用上指数了？用指数，会导致线性性
+没有了吧，不容易和最基本的相匹配。本题解答了这一疑惑，通过巧妙的递推，指数变为两个矩阵相加。
+完美！
+\section{托马斯进动}
+\subsection{}
+我们采取这样的坐标约定：$\beta$的方向与$x$一致，$\delta \beta_{\perp}$沿着$y$轴。
+由
+\begin{equation}
+    x'=\Lambda(\beta)x,\quad x''=\Lambda(\beta+\delta\beta)x
+\end{equation}
+可以得到
+$$x''=\Lambda(\beta+\delta\beta)\Lambda^{-1}(\beta)x'$$
+显然地，$\Lambda(\beta)$的逆是$\Lambda(-\beta)$
+
+也就是
+\begin{align}
+ \Lambda(-\beta)=\begin{pmatrix}
+    \gamma&\gamma\beta&0&0\\
+    \gamma\beta&\gamma&0&0\\
+    0&0&1&0\\
+    0&0&0&1
+ \end{pmatrix}   
+\end{align}
+由于$\delta\beta$是个变分，我们只需要精确到一阶，即计算
+\begin{align}
+   \beta'= (\beta+\delta\beta_\parallel,\delta\beta_\perp,0)
+\end{align}
+的洛伦兹变换矩阵。
+一通小量近似，得到
+\begin{equation}
+    \gamma'=\gamma(1+\gamma^2\beta\delta\beta_\parallel)
+\end{equation}
+注意$\beta$不是小量，变分才是。代入(6.32)，得到
+$$\Lambda(\boldsymbol{\beta}+\delta\boldsymbol{\beta}) \approx \begin{pmatrix} \gamma + \gamma^3\beta\delta\beta_\parallel & -\gamma\beta - \gamma^3\delta\beta_\parallel & -\gamma\delta\beta_\perp & 0 \\ -\gamma\beta - \gamma^3\delta\beta_\parallel & \gamma + \gamma^3\beta\delta\beta_\parallel & \frac{\gamma-1}{\beta}\delta\beta_\perp & 0 \\ -\gamma\delta\beta_\perp & \frac{\gamma-1}{\beta}\delta\beta_\perp & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}$$
+
+和(15)乘起来，最终得到$\Lambda_{\mathrm{T}}$的矩阵表达式
+$$\Lambda_{\mathrm{T}} = \begin{pmatrix} 1 & -\gamma^2\delta\beta_\parallel & -\gamma\delta\beta_\perp & 0 \\ -\gamma^2\delta\beta_\parallel & 1 & \frac{\gamma-1}{\beta}\delta\beta_\perp & 0 \\ -\gamma\delta\beta_\perp & -\frac{\gamma-1}{\beta}\delta\beta_\perp & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}$$
+验证这是(6.45)不难。
+\subsection{}
+旋转就是最终求得的矩阵中的23,34,24项。对比显然。这就验证了(6.46)式。\\
+注意这里并不是求微分，而是直接除以dt然后求极限，这样只对$\delta\beta$求导相当于，
+然后就变成了$v\times a$,右侧凑凑，消去$\beta$就能得到6.47
+\subsection{总结}
+伽利略变换中，不同的推促可以交换，但是洛伦兹变换中就不行（6.31）\\
+本题就是一个好例子，连续两步进行纯推促的时候，出现了一个空间扭转项，导致出现了新的$\omega$
+，这表示电子的自然坐标系的旋转，而这是之前没有考虑到的。
+
+associated by Gemini 4.0 Neon
+\end{document}
