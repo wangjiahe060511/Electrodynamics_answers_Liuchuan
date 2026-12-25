@@ -1,0 +1,317 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{ctex}
+\usepackage{tikz}
+\usetikzlibrary{calc,angles,quotes}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{bm}
+\newcommand{\p}{\partial}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\g}{\gamma}
+\newcommand{\s}{\sigma}
+\newcommand{\e}{\epsilon}
+\newcommand{\sd}{\nabla\cdot}%散度
+\newcommand{\xd}{\nabla \times}%旋度
+\newcommand{\dv}[2]{\frac{\mathrm d #1}{\mathrm d #2}}
+\newcommand{\dvv}[2]{\frac{\mathrm d^2 #1}{\mathrm d #2^2}}
+\newcommand{\pdv}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdvv}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\ti}{\times}
+\newcommand{\cd}{\cdot}
+\newcommand{\de}{\delta}
+
+\title{电动力学第7章习题解答}
+\author{wangjiahe060511}
+\date{\today}
+
+
+\begin{document}
+
+\maketitle
+\section{哈密顿量的形式}
+\begin{align}
+    \bm{v}\cdot \bm{P}=\gamma v^2 m+e(\bm{\beta}\cdot \bm A)\\
+\end{align}
+减去L，稍微整理回P的形式即可，$P=\gamma mv+\frac{eA}{c}$
+
+\section{粒子物理中的能量-动量守恒}
+设入射光子与散射光子的四动量分别为 $k^\mu$ 和 $k'^\mu$，碰撞前静止电子与碰撞后反冲电子的四动量分别为 $p^\mu$ 和 $p'^\mu$。在实验室系中，各四动量可写为
+\begin{align}
+    k^\mu &= \left(\frac{\hbar\omega}{c},\,\frac{\hbar\omega}{c}\bm{n}\right), &
+    k'^\mu &= \left(\frac{\hbar\omega'}{c},\,\frac{\hbar\omega'}{c}\bm{n}'\right), \\
+    p^\mu &= (mc,\,\bm{0}), &
+    p'^\mu &= \left(\frac{E'}{c},\,\bm{p}'\right),
+\end{align}
+$k+p$为守恒量，能量-动量分别守恒，消元得到
+\begin{equation}
+    \omega' = \frac{\omega}{1 + \dfrac{\hbar\omega}{mc^2}(1 - \cos\theta)}.
+\end{equation}
+\section{三维形式相对论性粒子的运动方程的验证}
+坑在于A以$A(r(t),t)$的方式不仅显含t而且隐含t
+
+从(7.21)出发\begin{equation}
+    L=-mc^2 \sqrt{1-\frac{v^2}{c^2}}+\frac{ev\cd A}{c}-e\Phi
+\end{equation}代入拉格朗日方程
+$$LHS=\pdv{p}{t}+\frac ec \pdv{A}{t}+\frac ec (v\cdot \nabla)A$$
+RHS比较复杂，利用$$\nabla(\boldsymbol{v}\cdot\boldsymbol{A}) = (\boldsymbol{v}\cdot\nabla)\boldsymbol{A} + \boldsymbol{v}\times(\nabla\times\boldsymbol{A})$$
+$$RHS=\frac{\partial L}{\partial \boldsymbol{r}} = \frac{e}{c}(\boldsymbol{v}\cdot\nabla)\boldsymbol{A} + \frac{e}{c}\boldsymbol{v}\times(\nabla\times\boldsymbol{A}) - e\nabla\Phi$$
+两边一对比即可得到。
+对于能量，利用
+$$E^2=p^2c^2+m^2c^4$$
+可得$$2E\frac{dE}{dt} = 2c^2\boldsymbol{p}\cdot\frac{d\boldsymbol{p}}{dt} \implies \frac{dE}{dt} = \frac{c^2\boldsymbol{p}}{E}\cdot\frac{d\boldsymbol{p}}{dt}$$
+代入即可
+\section{标量场中的相对论性粒子的运动方程}
+从\begin{align}
+S=-mc\int e^{g\phi}ds
+\end{align}
+出发推导运动方程。首先把$ds$换成$u_\mu,x_\mu$的形式，也就是
+\begin{align}
+    S=-mc\int e^{g\phi(x^\mu)}u_\mu dx^\mu
+\end{align}
+取变分，得到
+\begin{align}
+    \delta S=-mc\int \left(\left[e^{g\phi(x^\mu+\delta x^\mu)}-e^{g\phi(x^\mu)}\right]u_\nu  dx^\nu+e^{g\phi}u_\mu \delta dx^{\mu}\right)
+\end{align}
+处理一下指数上的变分，展开到一阶，
+$$e^{g\phi(x^\mu+\delta x^\mu)}=e^{g\phi}(1+g\pdv{\phi}{x^\mu} \delta x^{\mu})$$
+则有
+  \begin{align}
+    \delta S = -mc\int \left( g e^{g\phi}\pdv{\phi}{x^\mu}\delta x^\mu\, u_\nu dx^{\nu} + e^{g\phi}u_\mu\,\delta dx^\mu \right)
+\end{align}
+分部积分，利用首位处变分为0，得到
+\begin{align}
+    \delta S= -mc\int \left( g e^{g\phi}\pdv{\phi}{x^\mu}\delta x^\mu\, u_\nu dx^{\nu} - \delta x^{\mu} d(e^{g\phi}u_\mu)\right)=0
+\end{align}
+注意到$u_\nu dx^\nu=ds$，由$\delta x^\mu$的任意性，得到
+\begin{align}
+    \dv{(e^{g\phi}u_\mu)}{s} = g e^{g\phi}\pdv{\phi}{x^\mu}
+\end{align}
+\section{张量场中的相对论性粒子的运动方程}
+作用量为
+\begin{align}
+    S = -mc\int ds,
+\end{align}
+与上一题不同的是，这里处理不同的度规导致的运动方程的变化，记住无论是对那种角标都一样操作就行，剩下就是纯数学
+对作用量取一阶变分，得到
+\begin{align}
+    \delta S 、
+    = -\frac{mc}{2}\int \frac{1}{ds}\left[\delta g_{\mu\nu}(x)\,dx^\mu dx^\nu + g_{\mu\nu}(x)\,(\delta dx^\mu)\,dx^\nu + g_{\mu\nu}(x)\,dx^\mu\,(\delta dx^\nu)\right].
+\end{align}
+利用 $\delta g_{\mu\nu}(x) = \frac{\partial g_{\mu\nu}}{\partial x^\rho}\delta x^\rho$ $g_{\mu\nu} = g_{\nu\mu}$ 合并后两项，
+\begin{align}
+    \delta S = -mc\int \left[\frac{1}{2}\frac{\partial g_{\mu\nu}}{\partial x^\rho}u^\mu u^\nu\,\delta x^\rho\,ds + g_{\mu\nu}u^\nu\,d(\delta x^\mu)\right].
+\end{align}
+对第二项分部积分，利用首尾处变分 $\delta x^\mu = 0$，得
+\begin{align}
+    \delta S = -mc\int \left[\frac{1}{2}\frac{\partial g_{\mu\nu}}{\partial x^\rho}u^\mu u^\nu\,\delta x^\rho\,ds - \frac{d(g_{\mu\nu}u^\nu)}{ds}\,\delta x^\mu\,ds\right] = 0.
+\end{align}
+将第二项中的哑指标 $\mu$ 改记为 $\rho$，提取公因式 $\delta x^\rho\,ds$，由 $\delta x^\rho$ 的任意性得到运动方程
+\begin{align}
+    \frac{d(g_{\rho\nu}u^\nu)}{ds} = \frac{1}{2}\frac{\partial g_{\mu\nu}}{\partial x^\rho}u^\mu u^\nu.
+\end{align}
+展开左边并利用链式法则 $\frac{dg_{\rho\nu}}{ds} = \frac{\partial g_{\rho\nu}}{\partial x^\mu}u^\mu$，移项得
+\begin{align}
+    g_{\rho\nu}\frac{du^\nu}{ds} + \frac{\partial g_{\rho\nu}}{\partial x^\mu}u^\mu u^\nu - \frac{1}{2}\frac{\partial g_{\mu\nu}}{\partial x^\rho}u^\mu u^\nu = 0.
+\end{align}
+注意到 $u^\mu u^\nu$ 对指标 $\mu,\nu$ 对称，可将第二项对称化为
+\begin{align}
+    \frac{\partial g_{\rho\nu}}{\partial x^\mu}u^\mu u^\nu = \frac{1}{2}\left(\frac{\partial g_{\rho\nu}}{\partial x^\mu} + \frac{\partial g_{\rho\mu}}{\partial x^\nu}\right)u^\mu u^\nu,
+\end{align}
+代入上式整理得
+\begin{align}
+    g_{\rho\nu}\frac{du^\nu}{ds} + \frac{1}{2}\left(\frac{\partial g_{\rho\nu}}{\partial x^\mu} + \frac{\partial g_{\rho\mu}}{\partial x^\nu} - \frac{\partial g_{\mu\nu}}{\partial x^\rho}\right)u^\mu u^\nu = 0.
+\end{align}
+两边同乘逆度规 $g^{\lambda\rho}$，并利用 $g^{\lambda\rho}g_{\rho\nu} = \delta^\lambda_\nu$，得到测地线方程
+\begin{align}
+    \frac{du^\lambda}{ds} + \Gamma^\lambda_{\mu\nu}u^\mu u^\nu = 0
+\end{align}
+
+其中克里斯托费尔符号定义为
+\begin{align}
+    \Gamma^\lambda_{\mu\nu} = \frac{1}{2}g^{\lambda\rho}\left(\frac{\partial g_{\rho\nu}}{\partial x^\mu} + \frac{\partial g_{\rho\mu}}{\partial x^\nu} - \frac{\partial g_{\mu\nu}}{\partial x^\rho}\right).
+\end{align}
+\section{欧姆定律的相对论推广}
+秉持一贯，我们在静止系下验证即可。洛伦兹协变性满足了一个系满足就是所有系都满足。
+等式 $J^\mu - (u\cdot J)u^\mu = \sigma F^{\mu\nu}u_\nu$ 两边均为逆变四矢量。在导体静止系 $K'$ 中，$u'^\mu = u'_\mu = (1, \boldsymbol{0})$，$J'^\mu = (c\rho', \boldsymbol{J}')$：
+\begin{align}
+    \text{LHS} &= (c\rho', \boldsymbol{J}') - c\rho'(1, \boldsymbol{0}) = (0, \boldsymbol{J}'), \\
+    \text{RHS} &= \sigma F'^{\mu 0} = (0, \sigma \boldsymbol{E}').
+\end{align}
+比较两边，时间分量为 $0 = 0$，空间分量回到 $\boldsymbol{J}' = \sigma \boldsymbol{E}'$。由协变性，该式在任意惯性系均成立。
+
+
+\textcolor{red}{这一套要求不能有破坏协变性要求的操作，例如强行挑出某个分量}
+
+\section{旋转介质圆柱体}
+\subsection{}
+显然，\begin{equation}
+    B_{in}=\mu B_0
+\end{equation}
+\subsection{}
+实验室系中看，系统稳恒，故无涡旋电场。
+
+这样，$\sd D=0$在柱坐标下给出D=0,于是代入7.79,有
+$$\boldsymbol{E} = -\frac{\epsilon\mu - 1}{\epsilon}\,\boldsymbol{\beta}\times\boldsymbol{H} = -\frac{\epsilon\mu - 1}{\epsilon}\frac{\omega r B_0}{c}\boldsymbol{e}_r$$
+\subsection{}
+直接从a积分到b,$$\Delta \Phi = \Phi(b) - \Phi(a) = -\int_a^b \boldsymbol{E} \cdot d\boldsymbol{r} = \int_a^b \frac{\epsilon\mu - 1}{\epsilon}\frac{\omega r B_0}{c}\,dr = \frac{\epsilon\mu - 1}{2\epsilon}\frac{\omega B_0}{c}\left(b^2 - a^2\right)$$
+
+一开始打算用$\boldsymbol{E}' \approx \boldsymbol{E} + \boldsymbol{\beta}\times\boldsymbol{B}$
+但是这不是导体，随转系内$E\neq 0$,故而不能用
+\section{Proca拉式量}
+\textcolor{red}{处理场的办法与处理粒子完全不一样}
+
+粒子力学关心的是：“一个小球在时刻 $\lambda$ 跑到了哪里？”——所以位置 $x^\mu$ 是未知数（广义坐标）。场论关心的是：“整个时空里到处都充满了场，在 $(ct, x, y, z)$ 这个固定的时空点上，场的数值 $A_\nu$ 是多少？”——此时 $x^\mu$ 就像房间里的门牌号（自变量），门牌号本身不会变分；真正上下起伏、参与变分的是每个门牌号对应的场值 $A_\nu(x)$。
+
+那么，我们就需要用$A_\nu$来替代E-L方程中的广义坐标q,原来是t的地方就变成了$x_\mu$,对照一下：
+注意缩并，要求$\dot{q}$也是对t求导
+\begin{align}
+    \pdv Lq-\dv{}{t} \pdv{L}{\dot{q}}&=0\\
+    \pdv{L}{A_\nu}-\p_\mu(\pdv{L}{(\p_\mu A_\nu)})&=0
+\end{align}
+结合$$F_{\al\be}=\p_\al A_\be -\p_\be A_\al$$
+\subsection{}
+注意新进行操作引进哑指标的时候一定要选一个新的，减号左侧好处理，为
+\begin{equation}
+\begin{aligned}
+ \frac{\partial}{\partial A_\alpha} \left( \frac{\mu^2}{8\pi} \eta^{\rho\sigma} A_\rho A_\sigma - \eta^{\rho\sigma} J_\rho A_\sigma \right) \\
+&= \frac{\mu^2}{8\pi} \eta^{\rho\sigma} \left( \delta^\alpha_\rho A_\sigma + A_\rho \delta^\alpha_\sigma \right) - \eta^{\rho\sigma} J_\rho \delta^\alpha_\sigma \\
+&= \frac{\mu^2}{8\pi} \left( \eta^{\alpha\sigma} A_\sigma + \eta^{\rho\alpha} A_\rho \right) - \eta^{\rho\alpha} J_\rho \\
+&= \frac{\mu^2}{4\pi} A^\alpha - J^\alpha
+\end{aligned}
+\end{equation}
+处理右侧时，需要用到
+$$\pdv{(\p_\rho A_\s)}{(\p_\al A_\be)}=\de_{\rho \al}\de_{\s \be}$$
+很好理解，对于一个4维矩阵，只有对自己求导才是1，对别人求导都是0\\
+不过展开右侧要用太多的指标，用一个聪明的办法(Gemini Ne提供)
+\begin{equation}
+\begin{aligned}
+\frac{\partial \mathcal{L}}{\partial (\partial_\beta A_\alpha)}
+&= -\frac{1}{16\pi} \frac{\partial}{\partial (\partial_\beta A_\alpha)} \left( \eta^{\rho\lambda} \eta^{\sigma\tau} F_{\rho\sigma} F_{\lambda\tau} \right) \\
+&= -\frac{1}{16\pi} \cdot 2 \left( \eta^{\rho\lambda} \eta^{\sigma\tau} F_{\lambda\tau} \right) \frac{\partial F_{\rho\sigma}}{\partial (\partial_\beta A_\alpha)} \\
+&= -\frac{1}{8\pi} F^{\rho\sigma} \frac{\partial (\partial_\rho A_\sigma - \partial_\sigma A_\rho)}{\partial (\partial_\beta A_\alpha)} \\
+&= -\frac{1}{8\pi} F^{\rho\sigma} \left( \delta^\beta_\rho \delta^\alpha_\sigma - \delta^\beta_\sigma \delta^\alpha_\rho \right) \\
+&= -\frac{1}{8\pi} \left( F^{\beta\alpha} - F^{\alpha\beta} \right) \\
+&= -\frac{1}{4\pi} F^{\beta\alpha}
+\end{aligned}
+\end{equation}
+最终得到运动方程
+\begin{equation}
+\boxed{\partial_\beta F^{\beta\alpha} + \mu^2 A^\alpha = 4\pi J^\alpha}
+\end{equation}
+\subsection{}
+为了利用电流密度守恒 $\p_\al J^\al = 0$，对 Proca 方程两边同时作用 $\p_\al$ 算符，得到
+\begin{align}
+    \p_\al \p_\be F^{\be\al} + \mu^2 \p_\al A^\al &= 4\pi \p_\al J^\al = 0 \\
+    \p_\al \p_\be (\p^\be A^\al - \p^\al A^\be) + \mu^2 \p_\al A^\al &= 0
+\end{align}
+由于 $\p_\al \p_\be$ 关于指标 $\al, \be$ 对称，而 $F^{\be\al}$ 关于指标 $\al, \be$ 反对称（或者展开后互换哑指标 $\al \leftrightarrow \be$ 并交换求导次序），第一项恒为零。又因为光子质量参数 $\mu \neq 0$，故必有\begin{equation}
+    \p_\al A^\al = 0
+\end{equation}
+\subsection{}
+将 $F^{\be\al} = \p^\be A^\al - \p^\al A^\be$ 代入运动方程，并结合洛伦茨条件 $\p_\be A^\be = 0$：
+\begin{equation}
+\begin{aligned}
+    \p_\be (\p^\be A^\al - \p^\al A^\be) + \mu^2 A^\al &= 4\pi J^\al \\
+    \p_\be \p^\be A^\al - \p^\al (\p_\be A^\be) + \mu^2 A^\al &= 4\pi J^\al \\
+    (\Box + \mu^2) A^\al &= 4\pi J^\al
+\end{aligned}
+\end{equation}
+其中 $\Box \equiv \p_\be \p^\be = \p_t^2 - \nabla^2$ 为四维达朗贝尔算符（$c=1$）。
+\subsection{}
+在静态情形下，$\p_t = 0$，达朗贝尔算符退化为 $\Box = -\nabla^2$，方程变为
+\begin{equation}
+    (\nabla^2 - \mu^2) A^\al = -4\pi J^\al
+\end{equation}
+对于位于原点的静态点电荷 $q$，有 $J^0 = \rho(\mathbf{x}) = q\delta^3(\mathbf{x})$，$\mathbf{J} = \mathbf{0}$。取时间分量 $A^0 = \Phi$，得
+\begin{equation}
+    (\nabla^2 - \mu^2) \Phi(\mathbf{x}) = -4\pi q \delta^3(\mathbf{x})
+\end{equation}
+解得通解是球贝塞尔函数，由于角向只取0阶，代入边界条件可得大名鼎鼎的汤川势 
+\begin{equation}
+    \Phi(r) = \frac{q}{r} e^{-\mu r}
+\end{equation}
+相应的静电场为 $\mathbf{E} = -\nabla\Phi = \frac{q}{r^2}(1+\mu r)e^{-\mu r}\hat{\mathbf{r}}$，
+
+\section{Proca拉氏量的地磁测量}
+\subsection{}
+由第 8 题 (4) 可知，静态 Proca 方程的空间分量为 $(\nabla^2 - \mu^2)\bm{A}(\bm{x}) = -4\pi \bm{J}(\bm{x})$，其对应的格林函数为 $G(\bm{x}-\bm{x}') = \frac{e^{-\mu|\bm{x}-\bm{x}'|}}{|\bm{x}-\bm{x}'|}$。直接写出磁矢势的积分表达式：
+\begin{equation}
+    \bm{A}(\bm{x}) = \int \frac{e^{-\mu|\bm{x}-\bm{x}'|}}{|\bm{x}-\bm{x}'|} \bm{J}(\bm{x}')\,d^3x' = \int \frac{e^{-\mu|\bm{x}-\bm{x}'|}}{|\bm{x}-\bm{x}'|} \left[\nabla' \ti \bm{M}(\bm{x}')\right] d^3x'
+\end{equation}
+利用矢量恒等式 $\nabla'\ti(G\bm{M}) = (\nabla' G)\ti\bm{M} + G(\nabla'\ti\bm{M})$ 进行分部积分（磁化强度 $\bm{M}$ 局域在地球内部，无穷远边界项为零），再结合 $\nabla' G(\bm{x}-\bm{x}') = -\nabla G(\bm{x}-\bm{x}')$，可将旋度算符移至积分号外：
+\begin{equation}
+    \bm{A}(\bm{x}) = \xd \int \bm{M}(\bm{x}') \frac{e^{-\mu|\bm{x}-\bm{x}'|}}{|\bm{x}-\bm{x}'|}\,d^3x' = \xd \left( \bm{m} \int f(\bm{x}') \frac{e^{-\mu|\bm{x}-\bm{x}'|}}{|\bm{x}-\bm{x}'|}\,d^3x' \right)
+\end{equation}
+
+\subsection{}
+将 $f(\bm{x}') = \delta^3(\bm{x}')$ 代入上式，积分直接消去，得到：
+\begin{equation}
+    \bm{A}(\bm{x}) = \xd \left(\bm{m}\frac{e^{-\mu r}}{r}\right) = \nabla\left(\frac{e^{-\mu r}}{r}\right) \ti \bm{m}
+\end{equation}
+直接求梯度 $\nabla\left(\frac{e^{-\mu r}}{r}\right) = -\frac{1+\mu r}{r^2}e^{-\mu r}\hat{\bm{r}}$，即得有质量光子情形下点磁偶极子的磁矢势：
+\begin{equation}
+    \bm{A}(\bm{x}) = \frac{\bm{m} \ti \hat{\bm{r}}}{r^2}(1 + \mu r)e^{-\mu r}
+\end{equation}
+
+\subsection{}
+直接对(41)取旋度，\begin{equation}
+    \bm{B}(\bm{x}) = \frac{e^{-\mu r}}{r^3}\left[ \left(1 + \mu r + \frac{1}{3}\mu^2 r^2\right)\left(3(\bm{m}\cd\hat{\bm{r}})\hat{\bm{r}} - \bm{m}\right) - \frac{2}{3}\mu^2 r^2 \bm{m} \right]
+\end{equation}
+
+\subsection{}
+在地球表面 $r = R$ 处，满足 $\mu R \ll 1$。展开至 $O(\mu^2 R^2)$ 阶：
+\begin{equation}
+    \bm{B}(R) \approx \left(1 - \frac{1}{6}\mu^2 R^2\right)\frac{3(\bm{m}\cd\hat{\bm{r}})\hat{\bm{r}} - \bm{m}}{R^3} - \frac{2}{3}\mu^2 R^2 \frac{\bm{m}}{R^3}
+\end{equation}
+可见，一阶修正 $O(\mu R)$ 恰好抵消。在地球表面，非零光子质量带来的主要可观测效应是叠加了一个方向与 $\bm{m}$ 相反、大小为 $\frac{2}{3}\mu^2 R^2 \frac{m}{R^3}$ 的\textbf{等效均匀外磁场}
+
+以该均匀场与偶极场特征强度 $m/R^3$ 之比估算相对偏离，由遥感观测限制：
+\begin{equation}
+    \frac{2}{3}\mu^2 R^2 < 4 \ti 10^{-5} \implies \mu R < \sqrt{6 \ti 10^{-5}} \approx 7.75 \ti 10^{-3}
+\end{equation}
+取地球半径 $R \approx 6.37 \ti 10^6\text{ m}$，可得光子质量参数 $\mu$ 的上限：
+\begin{equation}
+    \mu < \frac{7.75 \ti 10^{-3}}{6.37 \ti 10^6\text{ m}} \approx 1.2 \ti 10^{-9}\text{ m}^{-1}
+\end{equation}
+\section{暗的一面}
+结合 T8 的方法，选取洛伦茨规范 $\partial_\alpha A^\alpha = \partial_\alpha B^\alpha = 0$，我们直接给出运动方程（计算过程略）：
+\begin{equation}
+\begin{cases}
+    \Box (A^\al + \e B^\al) = \dfrac{4\pi}{c} J^\al \\[8pt]
+    \Box (B^\al + \e A^\al) = \dfrac{4\pi}{c} J'^\al
+\end{cases}
+\end{equation}
+为了保持动能项对角化并解耦，先做第一步变换（注：原书 (7.82) 中该矩阵右下角应为 $1$）：
+\begin{equation}
+\begin{pmatrix} A^\mu \\ B^\mu \end{pmatrix}
+= \begin{pmatrix} \dfrac{1}{\sqrt{1-\e^2}} & 0 \\[8pt] -\dfrac{\e}{\sqrt{1-\e^2}} & 1 \end{pmatrix}
+\begin{pmatrix} \tilde{a}^\mu \\ \tilde{b}^\mu \end{pmatrix}
+\end{equation}
+这样得到了解耦的运动方程：
+\begin{equation}
+\begin{cases}
+    \Box \tilde{a}^\al = \dfrac{4\pi}{c}\left(\dfrac{J^\al - \e J'^\al}{\sqrt{1-\e^2}}\right) \\[10pt]
+    \Box \tilde{b}^\al = \dfrac{4\pi}{c} J'^\al
+\end{cases}
+\end{equation}
+此时 $\tilde{b}^\al$ 仅与暗电流 $J'^\al$ 耦合。为了实现题目要求的“一个场仅与普通电流 $J^\al$ 耦合”，再叠加一步：
+\begin{equation}
+\begin{pmatrix} \tilde{a}^\mu \\ \tilde{b}^\mu \end{pmatrix}
+= \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}
+\begin{pmatrix} a^\mu \\ b^\mu \end{pmatrix}
+\end{equation}
+取 $\sin\theta = \e,\; \cos\theta = \sqrt{1-\e^2}$ 代入上式消去 $a^\al$ 方程中的 $J'^\al$，最终得到：
+\begin{equation}
+\begin{cases}
+    \Box a^\al = \dfrac{4\pi}{c} J^\al \\[10pt]
+    \Box b^\al = \dfrac{4\pi}{c}\left(\dfrac{J'^\al - \e J^\al}{\sqrt{1-\e^2}}\right)
+\end{cases}
+\end{equation}
+此时 $a^\al$ 只与普通电流耦合，而 $b^\al$ 同时与两种电流耦合，实现了解耦。
+最终的变换矩阵为$$\begin{pmatrix} A^\mu \\ B^\mu \end{pmatrix} = \begin{pmatrix} \dfrac{1}{\sqrt{1-\epsilon^2}} & 0 \\ -\dfrac{\epsilon}{\sqrt{1-\epsilon^2}} & 1 \end{pmatrix} \begin{pmatrix} \sqrt{1-\epsilon^2} & -\epsilon \\ \epsilon & \sqrt{1-\epsilon^2} \end{pmatrix} \begin{pmatrix} a^\mu \\ b^\mu \end{pmatrix} = \begin{pmatrix} 1 & -\dfrac{\epsilon}{\sqrt{1-\epsilon^2}} \\ 0 & \dfrac{1}{\sqrt{1-\epsilon^2}} \end{pmatrix} \begin{pmatrix} a^\mu \\ b^\mu \end{pmatrix}$$
+
+
+\textbf{associated by Gemini Ne \& He}
+\end{document}
